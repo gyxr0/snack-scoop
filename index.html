@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스쿱 간식 판매 - 부산보건고등학교</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: 깔끔하고 정돈된 Noto Sans KR 폰트 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome 아이콘 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0B0B0C',
+                        charcoal: '#141417',
+                        surface: '#1C1C21',
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3E5AB',
+                            dark: '#AA8220',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- 상단 네비게이션 바 -->
+    <header class="sticky top-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-zinc-800/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- 로고 / 행사명 -->
+            <a href="#hero" class="flex items-center gap-2.5 group">
+                <span class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/40 text-gold flex items-center justify-center text-sm group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                    <i class="fa-solid fa-ice-cream"></i>
+                </span>
+                <span class="font-bold text-lg sm:text-xl tracking-tight text-white">스쿱 간식 판매</span>
+            </a>
+
+            <!-- 데스크톱 메뉴 (프로그램 → 오시는 길 → 리뷰 → 문의 순서) -->
+            <nav class="hidden md:flex items-center gap-7 font-medium text-sm text-zinc-300">
+                <a href="#program" class="hover:text-gold transition-colors py-2">프로그램</a>
+                <a href="#location" class="hover:text-gold transition-colors py-2">오시는 길</a>
+                <a href="#reviews" class="hover:text-gold transition-colors py-2">리뷰</a>
+                <a href="#contact" class="px-4 py-2 rounded-lg bg-gold text-obsidian font-bold hover:bg-gold-light transition-colors">문의하기</a>
+            </nav>
+
+            <!-- 모바일 메뉴 버튼 -->
+            <button id="mobile-menu-btn" aria-label="메뉴 열기" class="md:hidden p-2.5 rounded-lg text-zinc-300 hover:text-gold hover:bg-zinc-900 transition-colors">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-zinc-800 px-4 pt-2 pb-4 space-y-1 shadow-2xl">
+            <a href="#program" class="mobile-link block px-4 py-3 rounded-lg font-medium text-zinc-200 hover:bg-zinc-800 hover:text-gold">프로그램</a>
+            <a href="#location" class="mobile-link block px-4 py-3 rounded-lg font-medium text-zinc-200 hover:bg-zinc-800 hover:text-gold">오시는 길</a>
+            <a href="#reviews" class="mobile-link block px-4 py-3 rounded-lg font-medium text-zinc-200 hover:bg-zinc-800 hover:text-gold">리뷰</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-lg font-bold bg-gold/15 text-gold border border-gold/30">문의하기</a>
+        </div>
+    </header>
+
+    <!-- 첫 화면 (Hero Section) -->
+    <section id="hero" class="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6 border-b border-zinc-900 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-zinc-900 via-obsidian to-obsidian">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <!-- 대상 배지 -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-charcoal border border-gold/30 text-xs sm:text-sm font-medium text-gold mb-7">
+                <i class="fa-solid fa-school text-xs"></i>
+                <span>부산보건고등학교 학생 및 선생님 대상</span>
+            </div>
+
+            <!-- 메인 타이틀 -->
+            <h1 class="font-black text-4xl sm:text-6xl md:text-7xl text-white leading-tight mb-5 tracking-tight">
+                스쿱 간식 판매
+            </h1>
+
+            <!-- 첫 화면 한 줄 슬로건 -->
+            <div class="mb-7">
+                <p class="text-lg sm:text-2xl font-bold text-gold-light inline-block px-6 py-2.5 rounded-xl bg-charcoal/90 border border-gold/25">
+                    "매시간 바뀌는 달콤한 한 스쿱!"
+                </p>
+            </div>
+
+            <p class="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto leading-relaxed mb-10 font-light">
+                수업 사이 쉬는 시간, 여러분의 당 충전을 책임집니다.<br class="hidden sm:inline">
+                시간대별로 엄선된 특별한 간식을 컵에 가득 담아보세요.
+            </p>
+
+            <!-- 빠른 이동 버튼 -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <a href="#program" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-charcoal text-gold border border-gold/40 font-bold text-sm sm:text-base hover:bg-gold hover:text-obsidian transition-all flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-clock"></i>
+                    <span>프로그램 시간표 보기</span>
+                </a>
+                <a href="#location" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-charcoal text-zinc-200 border border-zinc-700 font-medium text-sm sm:text-base hover:border-gold/50 hover:text-gold transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-location-dot text-gold"></i>
+                    <span>오시는 길 안내</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. 프로그램 섹션 -->
+    <section id="program" class="py-16 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-xs font-bold tracking-widest uppercase text-gold">PROGRAM TIMETABLE</span>
+            <h2 class="font-bold text-3xl sm:text-4xl text-white mt-2 tracking-tight">프로그램</h2>
+            <p class="text-sm sm:text-base text-zinc-400 mt-2">매 시간마다 간식 라인업이 새롭게 바뀝니다.</p>
+        </div>
+
+        <!-- 3개 프로그램 카드 그리드 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- 1타임: 과자 -->
+            <div class="bg-charcoal rounded-2xl overflow-hidden border border-zinc-800 hover:border-gold/50 transition-colors flex flex-col justify-between">
+                <div>
+                    <!-- 메뉴 이미지 및 출처 -->
+                    <div class="relative h-44 w-full bg-obsidian overflow-hidden border-b border-zinc-800">
+                        <img src="https://unsplash.com/photos/PTv-B97DHNI/download?force=true&w=800" onerror="this.onerror=null;this.src='https://placehold.co/800x450/141417/D4AF37?text=1)+%EA%B3%BC%EC%9E%90+%EC%8A%A4%EC%BF%B1';" alt="과자 스쿱" class="w-full h-full object-cover">
+                        <div class="absolute bottom-2 right-2 bg-obsidian/80 backdrop-blur-sm px-2 py-0.5 rounded text-[10px] text-zinc-400">
+                            사진: <a href="https://unsplash.com/ko/%EC%82%AC%EC%A7%84/%EB%AA%A8%EB%93%AC-%ED%94%8C%EB%9D%BC%EC%8A%A4%ED%8B%B1-%ED%8C%A9%EA%B3%BC-%ED%94%8C%EB%9D%BC%EC%8A%A4%ED%8B%B1-%ED%8C%A9-%EB%A1%9C%ED%8A%B8-PTv-B97DHNI?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold">Unsplash</a>의 <a href="https://unsplash.com/ko/@nicosmit99?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold">Nico Smit</a>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-7 pb-0">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-md bg-gold/10 text-gold border border-gold/20 font-semibold text-xs">TIME 01 · 바삭달콤</span>
+                            <i class="fa-solid fa-cookie-bite text-xl text-gold/80"></i>
+                        </div>
+                        <h3 class="font-bold text-xl sm:text-2xl text-white mb-2">1) 과자</h3>
+                        <div class="flex flex-wrap items-center gap-2 mb-4">
+                            <div class="inline-flex items-center gap-1.5 text-sm font-medium text-gold-light bg-obsidian px-3 py-1.5 rounded-lg border border-zinc-800">
+                                <i class="fa-regular fa-clock text-gold"></i>
+                                <span>9시 ~ 9시 50분</span>
+                            </div>
+                            <span class="text-sm font-bold text-gold px-2.5 py-1.5 rounded-lg bg-gold/10 border border-gold/25">1,500원</span>
+                        </div>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                            아침 수업 후 출출할 때 즐기는 시간! 인기 미니 스낵, 프레첼, 쿠키 등 다양한 과자를 한 스쿱 가득 담아드립니다.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-6 sm:p-7 pt-0">
+                    <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500 mb-4">
+                        <span>바삭한 식감 선호 추천</span>
+                        <span class="font-semibold text-gold">선착순 한정</span>
+                    </div>
+                    <button type="button" data-name="과자 스쿱" data-price="1500" class="add-to-cart-btn w-full py-3 rounded-xl bg-obsidian hover:bg-gold hover:text-obsidian text-gold border border-gold/40 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>담기 (1,500원)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2타임: 젤리 -->
+            <div class="bg-charcoal rounded-2xl overflow-hidden border border-zinc-800 hover:border-gold/50 transition-colors flex flex-col justify-between">
+                <div>
+                    <!-- 메뉴 이미지 및 출처 -->
+                    <div class="relative h-44 w-full bg-obsidian overflow-hidden border-b border-zinc-800">
+                        <img src="https://unsplash.com/photos/PTv-B97DHNI/download?force=true&w=800" onerror="this.onerror=null;this.src='https://placehold.co/800x450/141417/D4AF37?text=2)+%EC%A0%A4%EB%A6%AC+%EC%8A%A4%EC%BF%B1';" alt="젤리 스쿱" class="w-full h-full object-cover">
+                        <div class="absolute bottom-2 right-2 bg-obsidian/80 backdrop-blur-sm px-2 py-0.5 rounded text-[10px] text-zinc-400">
+                            사진: <a href="https://unsplash.com/ko/%EC%82%AC%EC%A7%84/%EB%AA%A8%EB%93%AC-%ED%94%8C%EB%9D%BC%EC%8A%A4%ED%8B%B1-%ED%8C%A9%EA%B3%BC-%ED%94%8C%EB%9D%BC%EC%8A%A4%ED%8B%B1-%ED%8C%A9-%EB%A1%9C%ED%8A%B8-PTv-B97DHNI?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold">Unsplash</a>의 <a href="https://unsplash.com/ko/@nicosmit99?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold">Nico Smit</a>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-7 pb-0">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-md bg-gold/10 text-gold border border-gold/20 font-semibold text-xs">TIME 02 · 상큼쫄깃</span>
+                            <i class="fa-solid fa-candy-cane text-xl text-gold/80"></i>
+                        </div>
+                        <h3 class="font-bold text-xl sm:text-2xl text-white mb-2">2) 젤리</h3>
+                        <div class="flex flex-wrap items-center gap-2 mb-4">
+                            <div class="inline-flex items-center gap-1.5 text-sm font-medium text-gold-light bg-obsidian px-3 py-1.5 rounded-lg border border-zinc-800">
+                                <i class="fa-regular fa-clock text-gold"></i>
+                                <span>10시 ~ 10시 50분</span>
+                            </div>
+                            <span class="text-sm font-bold text-gold px-2.5 py-1.5 rounded-lg bg-gold/10 border border-gold/25">2,000원</span>
+                        </div>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                            나른해지는 오전 10시, 새콤달콤한 과일 젤리와 쫄깃한 구미 믹스로 산뜻한 기분 전환을 경험해 보세요.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-6 sm:p-7 pt-0">
+                    <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500 mb-4">
+                        <span>상큼한 당 충전 추천</span>
+                        <span class="font-semibold text-gold">인기 타임</span>
+                    </div>
+                    <button type="button" data-name="젤리 스쿱" data-price="2000" class="add-to-cart-btn w-full py-3 rounded-xl bg-obsidian hover:bg-gold hover:text-obsidian text-gold border border-gold/40 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>담기 (2,000원)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3타임: 초콜릿 -->
+            <div class="bg-charcoal rounded-2xl overflow-hidden border border-zinc-800 hover:border-gold/50 transition-colors flex flex-col justify-between">
+                <div>
+                    <!-- 메뉴 이미지 및 출처 -->
+                    <div class="relative h-44 w-full bg-obsidian overflow-hidden border-b border-zinc-800">
+                        <img src="https://unsplash.com/photos/PTv-B97DHNI/download?force=true&w=800" onerror="this.onerror=null;this.src='https://placehold.co/800x450/141417/D4AF37?text=3)+%EC%B4%88%EC%BD%9C%EB%A6%BF+%EC%8A%A4%EC%BF%B1';" alt="초콜릿 스쿱" class="w-full h-full object-cover">
+                        <div class="absolute bottom-2 right-2 bg-obsidian/80 backdrop-blur-sm px-2 py-0.5 rounded text-[10px] text-zinc-400">
+                            사진: <a href="https://unsplash.com/ko/%EC%82%AC%EC%A7%84/%EB%AA%A8%EB%93%AC-%ED%94%8C%EB%9D%BC%EC%8A%A4%ED%8B%B1-%ED%8C%A9%EA%B3%BC-%ED%94%8C%EB%9D%BC%EC%8A%A4%ED%8B%B1-%ED%8C%A9-%EB%A1%9C%ED%8A%B8-PTv-B97DHNI?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold">Unsplash</a>의 <a href="https://unsplash.com/ko/@nicosmit99?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold">Nico Smit</a>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-7 pb-0">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-md bg-gold/10 text-gold border border-gold/20 font-semibold text-xs">TIME 03 · 진한달콤</span>
+                            <i class="fa-solid fa-cube text-xl text-gold/80"></i>
+                        </div>
+                        <h3 class="font-bold text-xl sm:text-2xl text-white mb-2">3) 초콜릿</h3>
+                        <div class="flex flex-wrap items-center gap-2 mb-4">
+                            <div class="inline-flex items-center gap-1.5 text-sm font-medium text-gold-light bg-obsidian px-3 py-1.5 rounded-lg border border-zinc-800">
+                                <i class="fa-regular fa-clock text-gold"></i>
+                                <span>11시 ~ 11시 50분</span>
+                            </div>
+                            <span class="text-sm font-bold text-gold px-2.5 py-1.5 rounded-lg bg-gold/10 border border-gold/25">2,500원</span>
+                        </div>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                            점심시간 직전 마지막 스퍼트! 밀크 초코볼, 미니 초코바 등 깊고 진한 달콤함이 가득한 초콜릿 타임입니다.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-6 sm:p-7 pt-0">
+                    <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500 mb-4">
+                        <span>진한 초코 애호가 추천</span>
+                        <span class="font-semibold text-gold">피날레 타임</span>
+                    </div>
+                    <button type="button" data-name="초콜릿 스쿱" data-price="2500" class="add-to-cart-btn w-full py-3 rounded-xl bg-obsidian hover:bg-gold hover:text-obsidian text-gold border border-gold/40 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>담기 (2,500원)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 이용 안내 팁 박스 -->
+        <div class="mt-8 bg-charcoal border border-zinc-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-3.5 text-sm">
+            <div class="w-9 h-9 rounded-lg bg-gold/15 border border-gold/30 text-gold flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+            <p class="text-zinc-300 leading-relaxed">
+                <strong class="text-gold">이용 안내:</strong> 각 타임별 준비된 수량이 소진되면 조기 마감될 수 있습니다. 개인 텀블러나 다회용 컵을 지참하시면 더욱 깔끔하게 담아갈 수 있습니다.
+            </p>
+        </div>
+    </section>
+
+    <!-- 2. 오시는 길 섹션 -->
+    <section id="location" class="py-16 sm:py-24 px-4 sm:px-6 bg-charcoal/50 border-y border-zinc-900">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold tracking-widest uppercase text-gold">LOCATION</span>
+                <h2 class="font-bold text-3xl sm:text-4xl text-white mt-2 tracking-tight">오시는 길</h2>
+                <p class="text-sm sm:text-base text-zinc-400 mt-2">부산보건고등학교 교내 특별 부스에서 만나보실 수 있습니다.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                <!-- 교내 안내도 카드 -->
+                <div class="bg-charcoal rounded-2xl p-5 sm:p-6 border border-zinc-800 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-bold text-sm text-white flex items-center gap-2">
+                            <i class="fa-solid fa-map-pin text-gold"></i> 교내 행사 부스 안내도
+                        </span>
+                        <span class="text-xs bg-obsidian px-2.5 py-1 rounded-md border border-zinc-800 text-zinc-400">부산보건고등학교</span>
+                    </div>
+                    
+                    <!-- 블랙 & 골드 톤 자체 제작 SVG 안내도 -->
+                    <div class="w-full rounded-xl overflow-hidden bg-obsidian border border-zinc-800 my-auto">
+                        <svg viewBox="0 0 400 220" class="w-full h-auto block" role="img" aria-label="부산보건고등학교 스쿱 간식 판매 부스 위치 안내도">
+                            <rect width="400" height="220" fill="#0B0B0C" />
+                            <!-- 그리드 라인 -->
+                            <line x1="0" y1="110" x2="400" y2="110" stroke="#18181B" stroke-width="1" />
+                            <line x1="200" y1="0" x2="200" y2="220" stroke="#18181B" stroke-width="1" />
+                            
+                            <!-- 본관 건물 -->
+                            <rect x="40" y="25" width="320" height="54" rx="10" fill="#18181B" stroke="#3F3F46" stroke-width="1.5" />
+                            <text x="200" y="57" text-anchor="middle" fill="#E4E4E7" font-size="14" font-weight="bold">부산보건고등학교 본관</text>
+                            
+                            <!-- 이동 동선 화살표 -->
+                            <path d="M 200 84 L 200 118" stroke="#D4AF37" stroke-width="2.5" stroke-dasharray="4,4" />
+                            <polygon points="194,115 206,115 200,124" fill="#D4AF37" />
+
+                            <!-- 스쿱 간식 판매 부스 (골드 하이라이트) -->
+                            <rect x="95" y="130" width="210" height="62" rx="12" fill="#D4AF37" />
+                            <text x="200" y="157" text-anchor="middle" fill="#0B0B0C" font-size="15" font-weight="bold">스쿱 간식 판매 부스</text>
+                            <text x="200" y="177" text-anchor="middle" fill="#27272A" font-size="11" font-weight="bold">본관 1층 중앙 현관 앞</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- 상세 위치 및 안내 정보 -->
+                <div class="bg-charcoal rounded-2xl p-6 sm:p-8 border border-zinc-800 flex flex-col justify-between space-y-6">
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-gold/10 border border-gold/25 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-building-columns"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base text-white">행사 장소</h3>
+                                <p class="text-sm text-zinc-400 mt-1">부산보건고등학교 본관 1층 중앙 현관 앞 특별 부스</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-gold/10 border border-gold/25 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base text-white">학교 주소</h3>
+                                <p id="school-address" class="text-sm text-zinc-400 mt-1">부산광역시 영도구 절영로 238 (부산보건고등학교)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-gold/10 border border-gold/25 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base text-white">참여 대상</h3>
+                                <p class="text-sm text-zinc-400 mt-1">부산보건고등학교 재학생 및 선생님 누구나</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 주소 복사 버튼 -->
+                    <div class="pt-2">
+                        <button id="copy-address-btn" type="button" class="w-full py-3.5 px-4 rounded-xl bg-obsidian hover:bg-zinc-900 text-gold font-bold text-sm border border-gold/40 transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>학교 주소 복사하기</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 구글 지도 임베드 영역 -->
+            <div class="mt-6 bg-charcoal rounded-2xl p-4 sm:p-6 border border-zinc-800">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="font-bold text-sm text-white flex items-center gap-2">
+                        <i class="fa-solid fa-map text-gold"></i> 부산보건고등학교 위치 지도
+                    </span>
+                    <span class="text-xs text-zinc-400">Google 지도</span>
+                </div>
+                <div class="w-full overflow-hidden rounded-xl border border-zinc-800 [&>iframe]:w-full [&>iframe]:max-w-full [&>iframe]:block">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m5!3m3!1m2!1s0x3568e91c8949b929%3A0x722c78b02531e2f8!2z67aA7IKw67O06rG06rOg65Ox7ZWZ6rWQ!5e0!3m2!1sko!2skr!4v1797383999863!5m2!1sko!2skr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 리뷰 섹션 -->
+    <section id="reviews" class="py-16 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto">
+        <div class="text-center mb-10">
+            <span class="text-xs font-bold tracking-widest uppercase text-gold">REVIEWS</span>
+            <h2 class="font-bold text-3xl sm:text-4xl text-white mt-2 tracking-tight">참여 후기 및 기대평</h2>
+            <p class="text-sm sm:text-base text-zinc-400 mt-2">부산보건고등학교 학생들과 선생님들의 생생한 이야기</p>
+        </div>
+
+        <!-- 후기 상단 '예시 후기' 안내 문구 -->
+        <div class="flex items-center justify-between mb-3 px-1">
+            <span class="text-xs text-zinc-500 font-medium tracking-tight">* 예시 후기</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- 리뷰 카드 1 -->
+            <div class="bg-charcoal rounded-2xl p-6 border border-zinc-800 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-1 text-gold text-xs" aria-label="별점 5점">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-xs font-bold text-gold">5.0</span>
+                    </div>
+                    <p class="text-sm text-zinc-300 leading-relaxed mb-5">
+                        "쉬는 시간마다 간식 메뉴가 달라져서 시간 맞춰 내려가는 재미가 쏠쏠해요! 특히 11시 초콜릿 타임은 무조건 가야 합니다."
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs">
+                    <span class="font-bold text-white">달콤러버</span>
+                    <span class="text-gold/80">초콜릿 타임 추천</span>
+                </div>
+            </div>
+
+            <!-- 리뷰 카드 2 -->
+            <div class="bg-charcoal rounded-2xl p-6 border border-zinc-800 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-1 text-gold text-xs" aria-label="별점 5점">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-xs font-bold text-gold">5.0</span>
+                    </div>
+                    <p class="text-sm text-zinc-300 leading-relaxed mb-5">
+                        "아침 조회 끝나고 출출할 때 9시 과자 타임 덕분에 든든하게 수업을 시작할 수 있었습니다. 컵에 한가득 담아주셔서 감사해요."
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs">
+                    <span class="font-bold text-white">당충전교사</span>
+                    <span class="text-gold/80">과자 타임 추천</span>
+                </div>
+            </div>
+
+            <!-- 리뷰 카드 3 -->
+            <div class="bg-charcoal rounded-2xl p-6 border border-zinc-800 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-1 text-gold text-xs" aria-label="별점 5점">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-xs font-bold text-gold">5.0</span>
+                    </div>
+                    <p class="text-sm text-zinc-300 leading-relaxed mb-5">
+                        "10시 타임 젤리 종류가 생각보다 훨씬 다양해서 고르는 재미가 있었어요! 친구들이랑 같이 나눠 먹기 딱 좋아요."
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs">
+                    <span class="font-bold text-white">젤리헌터</span>
+                    <span class="text-gold/80">젤리 타임 추천</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 방문자가 브라우저에 저장한 후기 목록 컨테이너 -->
+        <div id="user-reviews-wrapper" class="hidden mt-8">
+            <div class="flex items-center justify-between mb-3 px-1">
+                <span class="text-xs text-gold font-medium tracking-tight">* 내가 남긴 후기 (내 브라우저 저장)</span>
+            </div>
+            <div id="user-reviews-list" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- JS로 사용자 작성 후기 카드 렌더링 -->
+            </div>
+        </div>
+
+        <!-- 방문자 후기 작성 칸 -->
+        <div class="mt-10 bg-charcoal rounded-2xl p-6 sm:p-8 border border-zinc-800">
+            <p class="text-xs text-zinc-400 mb-2 font-medium">데모: 내 브라우저에만 저장돼요</p>
+            <h3 class="font-bold text-lg text-white mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-pen-to-square text-gold"></i>
+                <span>후기 남기기</span>
+            </h3>
+
+            <form id="review-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="review-nickname" class="block text-xs font-bold text-zinc-300 mb-1.5">별명</label>
+                        <input type="text" id="review-nickname" required maxlength="20" placeholder="예: 보건고간식왕" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-700 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-gold">
+                    </div>
+                    <div>
+                        <label for="review-rating" class="block text-xs font-bold text-zinc-300 mb-1.5">별점</label>
+                        <select id="review-rating" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-700 text-sm text-gold font-bold focus:outline-none focus:border-gold">
+                            <option value="5">★★★★★ (5.0)</option>
+                            <option value="4">★★★★☆ (4.0)</option>
+                            <option value="3">★★★☆☆ (3.0)</option>
+                            <option value="2">★★☆☆☆ (2.0)</option>
+                            <option value="1">★☆☆☆☆ (1.0)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="review-content" class="block text-xs font-bold text-zinc-300 mb-1.5">후기 내용</label>
+                    <textarea id="review-content" rows="3" required maxlength="200" placeholder="스쿱 간식 판매 이용 후기나 기대평을 자유롭게 적어주세요." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-700 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-gold"></textarea>
+                </div>
+
+                <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-star"></i>
+                    <span>후기 등록하기</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 4. 문의 섹션 -->
+    <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 bg-charcoal/50 border-t border-zinc-900">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold tracking-widest uppercase text-gold">CONTACT & FAQ</span>
+                <h2 class="font-bold text-3xl sm:text-4xl text-white mt-2 tracking-tight">문의</h2>
+                <p class="text-sm sm:text-base text-zinc-400 mt-2">행사 관련 궁금한 점이 있다면 언제든 편하게 문의해 주세요.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <!-- 왼쪽: 빠른 연락처 버튼 + 자주 묻는 질문 -->
+                <div class="space-y-4">
+                    <!-- 전화 걸기 & 카카오톡 문의 버튼 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                        <a href="tel:010-0000-0000" class="py-3.5 px-4 rounded-xl bg-charcoal hover:bg-zinc-900 text-gold border border-gold/40 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>전화 걸기 (010-0000-0000)</span>
+                        </a>
+                        <a href="#" class="py-3.5 px-4 rounded-xl bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-comment"></i>
+                            <span>카카오톡 문의</span>
+                        </a>
+                    </div>
+
+                    <h3 class="font-bold text-lg text-white mb-3 flex items-center gap-2">
+                        <i class="fa-regular fa-circle-question text-gold"></i> 자주 묻는 질문
+                    </h3>
+                    
+                    <details class="group bg-charcoal border border-zinc-800 rounded-2xl p-4 sm:p-5 open:border-gold/40">
+                        <summary class="font-bold text-sm sm:text-base text-white cursor-pointer list-none flex items-center justify-between">
+                            <span>시간대별로 중복 참여가 가능한가요?</span>
+                            <i class="fa-solid fa-chevron-down text-gold text-xs group-open:rotate-180 transition-transform"></i>
+                        </summary>
+                        <p class="text-sm text-zinc-400 mt-3 pt-3 border-t border-zinc-800 leading-relaxed">
+                            네, 가능합니다! 9시 과자, 10시 젤리, 11시 초콜릿 타임별로 각각 참여하실 수 있습니다.
+                        </p>
+                    </details>
+
+                    <details class="group bg-charcoal border border-zinc-800 rounded-2xl p-4 sm:p-5 open:border-gold/40">
+                        <summary class="font-bold text-sm sm:text-base text-white cursor-pointer list-none flex items-center justify-between">
+                            <span>알레르기 유발 성분을 확인할 수 있나요?</span>
+                            <i class="fa-solid fa-chevron-down text-gold text-xs group-open:rotate-180 transition-transform"></i>
+                        </summary>
+                        <p class="text-sm text-zinc-400 mt-3 pt-3 border-t border-zinc-800 leading-relaxed">
+                            행사 부스 앞 안내판에 각 간식별 원재료 및 알레르기 유발 물질 표기를 비치해 두니 확인 후 안전하게 이용해 주세요.
+                        </p>
+                    </details>
+
+                    <details class="group bg-charcoal border border-zinc-800 rounded-2xl p-4 sm:p-5 open:border-gold/40">
+                        <summary class="font-bold text-sm sm:text-base text-white cursor-pointer list-none flex items-center justify-between">
+                            <span>선생님도 함께 참여할 수 있나요?</span>
+                            <i class="fa-solid fa-chevron-down text-gold text-xs group-open:rotate-180 transition-transform"></i>
+                        </summary>
+                        <p class="text-sm text-zinc-400 mt-3 pt-3 border-t border-zinc-800 leading-relaxed">
+                            물론입니다! 부산보건고등학교 학생과 선생님 모두를 위한 행사이니 편하게 들러주세요.
+                        </p>
+                    </details>
+                </div>
+
+                <!-- 오른쪽: 간편 문의 접수 폼 -->
+                <div class="bg-charcoal rounded-2xl p-6 sm:p-8 border border-zinc-800">
+                    <h3 class="font-bold text-lg text-white mb-2">운영진에게 문의 남기기</h3>
+                    <p class="text-xs sm:text-sm text-zinc-400 mb-6">궁금한 내용이나 건의사항을 남겨주시면 빠르게 확인하겠습니다.</p>
+                    
+                    <form id="inquiry-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sender-role" class="block text-xs font-bold text-zinc-300 mb-1.5">구분</label>
+                                <select id="sender-role" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-700 text-sm text-white focus:outline-none focus:border-gold">
+                                    <option value="학생">학생</option>
+                                    <option value="선생님">선생님</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="sender-name" class="block text-xs font-bold text-zinc-300 mb-1.5">학년/반 또는 성함</label>
+                                <input type="text" id="sender-name" required placeholder="예: 2학년 3반 김보건" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-700 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-gold">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="inquiry-message" class="block text-xs font-bold text-zinc-300 mb-1.5">문의 내용</label>
+                            <textarea id="inquiry-message" rows="3" required placeholder="문의하실 내용을 입력해 주세요." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-700 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-gold"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-paper-plane"></i>
+                            <span>문의 접수하기</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 하단 참가 신청 CTA 섹션 -->
+    <section class="py-14 sm:py-20 px-4 sm:px-6 bg-obsidian border-t border-zinc-900">
+        <div class="max-w-3xl mx-auto bg-gradient-to-b from-charcoal to-obsidian border border-gold/40 rounded-3xl p-8 sm:p-12 text-center shadow-2xl">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-bold mb-4">
+                부산보건고등학교 학생 · 선생님 참여
+            </span>
+            <h2 class="font-black text-2xl sm:text-4xl text-white mb-3 tracking-tight">
+                달콤한 한 스쿱, 지금 신청하세요!
+            </h2>
+            <p class="text-sm sm:text-base text-zinc-400 mb-8">
+                아래 버튼을 누르면 설문 페이지가 새 창으로 열립니다.
+            </p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfhK_R1ua_kpdYMhWCgeTAx-C9yUZkis0xL_AiCyYterRYKMw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3.5 px-12 py-5 sm:px-14 sm:py-6 rounded-2xl bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian font-black text-lg sm:text-2xl ring-2 ring-gold-light/60 shadow-[0_0_40px_rgba(212,175,55,0.55)] hover:scale-[1.03] active:scale-[0.99] transition-all">
+                <i class="fa-solid fa-file-signature text-xl sm:text-2xl"></i>
+                <span>참가 신청하기</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-base sm:text-lg"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 푸터 (하단 장바구니 바 공간을 고려해 여백 확보) -->
+    <footer class="bg-obsidian border-t border-zinc-900 text-zinc-400 pt-10 pb-36 px-4 text-center text-xs sm:text-sm">
+        <p class="font-bold text-base text-gold mb-1.5">스쿱 간식 판매</p>
+        <p class="text-zinc-500">"매시간 바뀌는 달콤한 한 스쿱!" · 부산보건고등학교 학생 및 선생님 대상</p>
+    </footer>
+
+    <!-- 하단 고정 장바구니 요약 바 -->
+    <div id="cart-bar" class="fixed bottom-0 inset-x-0 z-40 hidden bg-charcoal/95 backdrop-blur-md border-t border-gold/40 shadow-[0_-10px_30px_rgba(0,0,0,0.6)]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <!-- 담은 메뉴 목록 및 비우기 -->
+            <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between sm:justify-start gap-3 mb-1">
+                    <span class="text-xs font-bold text-gold flex items-center gap-1.5">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                        <span>담은 간식 목록</span>
+                    </span>
+                    <button id="clear-cart-btn" type="button" class="text-xs text-zinc-400 hover:text-white underline">전체 비우기</button>
+                </div>
+                <div id="cart-items-list" class="flex flex-wrap items-center gap-1.5 text-xs text-zinc-200">
+                    <!-- JS로 담긴 메뉴 렌더링 -->
+                </div>
+            </div>
+
+            <!-- 합계 금액 및 주문하기 버튼 -->
+            <div class="flex items-center justify-between sm:justify-end gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-zinc-800 shrink-0">
+                <div class="text-left sm:text-right">
+                    <span class="block text-[11px] text-zinc-400">합계 금액</span>
+                    <span id="cart-total-price" class="font-black text-lg sm:text-xl text-gold">0원</span>
+                </div>
+                <button id="order-btn" type="button" class="px-6 py-3 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-bold text-sm transition-colors shrink-0">
+                    주문하기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 커스텀 알림 토스트 (alert() 대체용) -->
+    <div id="toast-box" role="status" aria-live="polite" class="fixed bottom-28 sm:bottom-24 left-1/2 -translate-x-1/2 z-50 hidden bg-charcoal border border-gold/50 text-white px-5 py-3 rounded-xl shadow-2xl text-sm font-medium flex items-center gap-2.5 max-w-[90vw]">
+        <i class="fa-solid fa-circle-check text-gold"></i>
+        <span id="toast-message">알림 메시지</span>
+    </div>
+
+    <script>
+        // 모바일 네비게이션 토글 로직
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 모바일 메뉴 항목 클릭 시 메뉴 닫기
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 커스텀 토스트 알림 함수 (alert 대신 사용)
+        let toastTimer = null;
+        function showToast(message) {
+            const toastBox = document.getElementById('toast-box');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = message;
+            toastBox.classList.remove('hidden');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastBox.classList.add('hidden');
+            }, 3200);
+        }
+
+        // 장바구니 기능 (외부 저장소 미사용, 현재 페이지 메모리에서만 동작)
+        const cart = {};
+        const cartBar = document.getElementById('cart-bar');
+        const cartItemsList = document.getElementById('cart-items-list');
+        const cartTotalPrice = document.getElementById('cart-total-price');
+
+        function renderCart() {
+            const items = Object.values(cart);
+            if (items.length === 0) {
+                cartBar.classList.add('hidden');
+                return;
+            }
+
+            cartBar.classList.remove('hidden');
+            cartItemsList.innerHTML = '';
+            let total = 0;
+
+            items.forEach(item => {
+                total += item.price * item.qty;
+
+                const badge = document.createElement('span');
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-obsidian border border-zinc-700 text-zinc-200';
+                badge.innerHTML = `
+                    <span>${item.name} <strong class="text-gold">${item.qty}개</strong></span>
+                    <button type="button" data-remove="${item.name}" aria-label="${item.name} 하나 빼기" class="text-zinc-400 hover:text-gold ml-0.5 px-1">
+                        <i class="fa-solid fa-minus text-[10px]"></i>
+                    </button>
+                `;
+                cartItemsList.appendChild(badge);
+            });
+
+            cartTotalPrice.textContent = `${total.toLocaleString()}원`;
+        }
+
+        // 메뉴 '담기' 버튼 이벤트
+        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const name = btn.dataset.name;
+                const price = Number(btn.dataset.price);
+
+                if (cart[name]) {
+                    cart[name].qty += 1;
+                } else {
+                    cart[name] = { name, price, qty: 1 };
+                }
+
+                renderCart();
+                showToast(`${name}을(를) 담았습니다.`);
+            });
+        });
+
+        // 담은 항목 개별 수량 차감 이벤트
+        cartItemsList.addEventListener('click', (e) => {
+            const removeBtn = e.target.closest('[data-remove]');
+            if (!removeBtn) return;
+
+            const name = removeBtn.dataset.remove;
+            if (cart[name]) {
+                cart[name].qty -= 1;
+                if (cart[name].qty <= 0) {
+                    delete cart[name];
+                }
+                renderCart();
+            }
+        });
+
+        // 전체 비우기 버튼 이벤트
+        document.getElementById('clear-cart-btn').addEventListener('click', () => {
+            Object.keys(cart).forEach(key => delete cart[key]);
+            renderCart();
+        });
+
+        // '주문하기' 버튼 클릭 시 데모 안내 표시
+        document.getElementById('order-btn').addEventListener('click', () => {
+            showToast('데모: 실제 주문은 매점에서 해요');
+        });
+
+        // 학교 주소 복사 기능 (execCommand 사용)
+        const copyBtn = document.getElementById('copy-address-btn');
+        copyBtn.addEventListener('click', () => {
+            const addressText = document.getElementById('school-address').textContent;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = addressText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('학교 주소가 클립보드에 복사되었습니다.');
+            } catch (err) {
+                showToast('주소 복사에 실패했습니다. 직접 선택해 복사해주세요.');
+            }
+            document.body.removeChild(tempInput);
+        });
+
+        // 문의 폼 제출 처리 (외부 저장소 없이 즉시 확인 안내)
+        const inquiryForm = document.getElementById('inquiry-form');
+        inquiryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const role = document.getElementById('sender-role').value;
+            const name = document.getElementById('sender-name').value.trim();
+            
+            if (!name) return;
+
+            showToast(`${name} ${role}님의 문의가 접수되었습니다. 운영진에게 전달할게요.`);
+            inquiryForm.reset();
+        });
+
+        // 방문자 후기 작성 및 브라우저(localStorage) 저장 기능 (외부 DB/Firebase 미사용)
+        const REVIEW_STORAGE_KEY = 'scoop_snack_browser_reviews_v1';
+        const reviewForm = document.getElementById('review-form');
+        const userReviewsWrapper = document.getElementById('user-reviews-wrapper');
+        const userReviewsList = document.getElementById('user-reviews-list');
+
+        function loadBrowserReviews() {
+            try {
+                const raw = localStorage.getItem(REVIEW_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveBrowserReviews(reviews) {
+            try {
+                localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(reviews));
+            } catch (e) {
+                showToast('브라우저 저장 공간이 부족하여 후기를 저장하지 못했습니다.');
+            }
+        }
+
+        function renderBrowserReviews() {
+            const reviews = loadBrowserReviews();
+            if (reviews.length === 0) {
+                userReviewsWrapper.classList.add('hidden');
+                userReviewsList.innerHTML = '';
+                return;
+            }
+
+            userReviewsWrapper.classList.remove('hidden');
+            userReviewsList.innerHTML = '';
+
+            reviews.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'bg-charcoal rounded-2xl p-6 border border-gold/40 flex flex-col justify-between';
+
+                // 별점 아이콘 생성
+                let starsHtml = '';
+                for (let i = 1; i <= 5; i++) {
+                    starsHtml += i <= item.rating
+                        ? '<i class="fa-solid fa-star"></i>'
+                        : '<i class="fa-regular fa-star text-zinc-600"></i>';
+                }
+
+                // 상단 별점 및 삭제 버튼
+                const topRow = document.createElement('div');
+                topRow.className = 'flex items-center justify-between mb-3';
+                topRow.innerHTML = `
+                    <div class="flex items-center gap-1 text-gold text-xs" aria-label="별점 ${item.rating}점">
+                        ${starsHtml}
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-gold">${Number(item.rating).toFixed(1)}</span>
+                        <button type="button" data-delete-review="${index}" aria-label="후기 삭제" class="text-xs text-zinc-500 hover:text-red-400 transition-colors px-1" title="삭제">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
+
+                // 본문 텍스트 (XSS 방지를 위해 textContent 사용)
+                const bodyP = document.createElement('p');
+                bodyP.className = 'text-sm text-zinc-200 leading-relaxed mb-5 break-words';
+                bodyP.textContent = `"${item.content}"`;
+
+                const topContainer = document.createElement('div');
+                topContainer.appendChild(topRow);
+                topContainer.appendChild(bodyP);
+
+                // 하단 별명
+                const bottomRow = document.createElement('div');
+                bottomRow.className = 'pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs';
+                
+                const nickSpan = document.createElement('span');
+                nickSpan.className = 'font-bold text-white';
+                nickSpan.textContent = item.nickname;
+
+                const tagSpan = document.createElement('span');
+                tagSpan.className = 'text-gold/80';
+                tagSpan.textContent = '방문자 후기';
+
+                bottomRow.appendChild(nickSpan);
+                bottomRow.appendChild(tagSpan);
+
+                card.appendChild(topContainer);
+                card.appendChild(bottomRow);
+                userReviewsList.appendChild(card);
+            });
+        }
+
+        // 후기 등록 폼 제출
+        reviewForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nickname = document.getElementById('review-nickname').value.trim();
+            const rating = Number(document.getElementById('review-rating').value);
+            const content = document.getElementById('review-content').value.trim();
+
+            if (!nickname || !content) return;
+
+            const reviews = loadBrowserReviews();
+            reviews.unshift({ nickname, rating, content });
+            saveBrowserReviews(reviews);
+            renderBrowserReviews();
+
+            reviewForm.reset();
+            showToast('후기가 내 브라우저에 저장되었습니다.');
+        });
+
+        // 내가 작성한 후기 삭제
+        userReviewsList.addEventListener('click', (e) => {
+            const delBtn = e.target.closest('[data-delete-review]');
+            if (!delBtn) return;
+
+            const idx = Number(delBtn.dataset.deleteReview);
+            const reviews = loadBrowserReviews();
+            reviews.splice(idx, 1);
+            saveBrowserReviews(reviews);
+            renderBrowserReviews();
+            showToast('작성한 후기를 삭제했습니다.');
+        });
+
+        // 페이지 로드 시 저장된 브라우저 후기 불러오기
+        renderBrowserReviews();
+    </script>
+</body>
+</html>
